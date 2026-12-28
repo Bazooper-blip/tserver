@@ -2,7 +2,7 @@
 # Drop this folder into /addons/tribute_server on your HA Green, then:
 #   Settings → Add-ons → Add-on Store → ⋮ → Check for updates → Local add-ons.
 name: Tribute Game Server
-version: "0.2.26"
+version: "0.2.27"
 slug: tribute_server
 description: >-
   Self-hosted authoritative server for online Tribute matches with friends
@@ -38,6 +38,11 @@ ports:
 ports_description:
   8080/tcp: Web client + wss proxy (Cloudflare Tunnel target)
   9080/tcp: Raw game WebSocket (LAN / native clients)
+
+# Read-only view of HA's share folder, for optional card art the owner puts in
+# /share/tribute/card_art (served to the home network only — see README).
+map:
+  - share:ro
 
 # Restart the add-on if the game server stops accepting connections.
 watchdog: tcp://[HOST]:[PORT:9080]
